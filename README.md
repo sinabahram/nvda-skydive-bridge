@@ -3,6 +3,7 @@
 [![Accessibility: built for NVDA screen reader users](https://img.shields.io/badge/accessibility-built%20for%20NVDA%20users-5B2C8F)](https://www.nvaccess.org/)
 ![Platform: Windows x64](https://img.shields.io/badge/platform-Windows%20x64-0078D6)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2E7D32)](LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/sinabahram/nvda-skydive-bridge?label=latest%20release)](https://github.com/sinabahram/nvda-skydive-bridge/releases/latest)
 
 Hear Skydive's replies through NVDA, in your own voice and speech settings.
 
@@ -15,8 +16,8 @@ step, so a reply is spoken as soon as Skydive finishes sending it.
 
 ## Download and run
 
-1. Download **NVDA-Skydive-Bridge.exe** from the
-   [latest release](https://github.com/sinabahram/nvda-skydive-bridge/releases/latest).
+1. Download [NVDA-Skydive-Bridge.exe](https://github.com/sinabahram/nvda-skydive-bridge/releases/latest/download/NVDA-Skydive-Bridge.exe)
+   from the [latest release](https://github.com/sinabahram/nvda-skydive-bridge/releases/latest).
    It is a single file with everything included. Nothing is installed.
 2. Start NVDA, then run **NVDA-Skydive-Bridge.exe**. A small window opens,
    paused, labelled "NVDA Skydive Bridge" with a **Start chat** button. Its
