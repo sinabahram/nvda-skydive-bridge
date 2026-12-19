@@ -16,7 +16,8 @@ step, so a reply is spoken as soon as Skydive finishes sending it.
    It is a single file with everything included. Nothing is installed.
 2. Start NVDA, then run **NVDA-Skydive-Bridge.exe**. A small window opens,
    paused, labelled "NVDA Skydive Bridge" with a **Start chat** button. Its
-   title bar is blank on purpose. Starting it does not take focus.
+   title bar is blank on purpose. It ignores all typing until Skydive
+   clicks Start chat.
 3. Give Skydive the text in [SKYDIVE-INSTRUCTIONS.txt](SKYDIVE-INSTRUCTIONS.txt)
    once. From then on, Skydive replies through the bridge.
 
@@ -40,7 +41,7 @@ Run these from a terminal, or add them to a shortcut's target:
 | --- | --- |
 | `NVDA-Skydive-Bridge.exe` | Opens the bridge. Replies are spoken. |
 | `NVDA-Skydive-Bridge.exe practice` | Opens the bridge, but only checks replies (shows **CHECKED**) without speaking. Good for a first try with a blank document behind it. |
-| `NVDA-Skydive-Bridge.exe check` | Confirms the bridge can reach NVDA, then exits. Says nothing. |
+| `NVDA-Skydive-Bridge.exe check` | Shows whether the bridge can reach NVDA, then exits. No test message is sent. |
 
 ## How a reply works
 
@@ -71,8 +72,10 @@ passwords or other sensitive text.
 ## Privacy
 
 The bridge has no network access, message log, global hotkey, keyboard hook,
-input injection, clipboard access, installer or autostart. Each reply sits in
-a hidden edit control, which is wiped along with its undo history as soon as
+input injection, installer or autostart. It never opens the clipboard
+itself. If Skydive pastes a reply, the standard Windows edit control reads
+it, and only while the bridge is ready and focused. Each reply sits in that
+hidden edit control, which is wiped along with its undo history as soon as
 the reply is sent or discarded. Skydive, the Windows clipboard and NVDA's
 speech history are outside the bridge's control.
 
@@ -84,7 +87,7 @@ no other packages.
 ~~~powershell
 pythonw -B launch.py            # the bridge, speaking replies
 pythonw -B launch.py practice   # the bridge, checking replies silently
-python -B launch.py check       # confirm NVDA answers, without speaking
+python -B launch.py check       # confirm NVDA answers; sends no message
 python -B -m unittest -q        # offline tests
 ~~~
 
@@ -110,6 +113,7 @@ you change the controller, update that hash and
 | `bridge.py` | Bridge window, reply parsing, focus checks and the NVDA call |
 | `launch.py` | Entry point and command-line options |
 | `build_exe.py` | Builds the single-file executable with PyInstaller |
+| `requirements-build.txt` | The PyInstaller version used for builds |
 | `controller/` | NVDA Controller Client 2026.3.2, x64, unmodified |
 | `SKYDIVE-INSTRUCTIONS.txt` | What to tell Skydive |
 | `test_bridge.py`, `test_launch.py` | Offline tests |

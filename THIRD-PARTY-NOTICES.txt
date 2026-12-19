@@ -21,7 +21,8 @@ GNU Lesser General Public License, version 2.1
 The bridge dynamically loads the separate, unmodified controller DLL.
 The license and documentation are in controller/license.txt and
 controller/readme.md. To use a different compatible x64 build, replace
-controller/nvdaControllerClient.dll and rebuild from source.
+controller/nvdaControllerClient.dll, update its SHA-256 in build_exe.py
+and rebuild from source.
 https://github.com/nvaccess/nvda
 https://download.nvaccess.org/releases/stable/
 

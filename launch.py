@@ -2,7 +2,7 @@
 
     NVDA-Skydive-Bridge.exe            bridge window that speaks each reply
     NVDA-Skydive-Bridge.exe practice   same window, checks replies without speaking
-    NVDA-Skydive-Bridge.exe check      confirm NVDA answers, then exit without speaking
+    NVDA-Skydive-Bridge.exe check      confirm NVDA answers, then exit; sends no message
 
 From source, run launch.py with the same arguments.
 """
