@@ -9,12 +9,22 @@ step, so a reply is spoken as soon as Skydive finishes sending it.
 
 **Status:** preview, Windows x64 only. So far tested on one PC.
 
-## Download
+## Download and run
 
-Get **NVDA-Skydive-Bridge.zip** from the
-[latest release](https://github.com/sinabahram/nvda-skydive-bridge/releases/latest).
-It includes everything the bridge needs, including a private copy of Python.
-Nothing is installed.
+1. Download **NVDA-Skydive-Bridge.exe** from the
+   [latest release](https://github.com/sinabahram/nvda-skydive-bridge/releases/latest).
+   It is a single file with everything included. Nothing is installed.
+2. Start NVDA, then run **NVDA-Skydive-Bridge.exe**. A small window opens,
+   paused, labelled "NVDA Skydive Bridge" with a **Start chat** button. Its
+   title bar is blank on purpose. Starting it does not take focus.
+3. Give Skydive the text in [SKYDIVE-INSTRUCTIONS.txt](SKYDIVE-INSTRUCTIONS.txt)
+   once. From then on, Skydive replies through the bridge.
+
+To quit, press Alt+F4 while the bridge window is in front.
+
+The executable is not code-signed yet. The first time you run it, Windows
+may say "Windows protected your PC". Choose **More info**, then **Run
+anyway**.
 
 You need:
 
@@ -22,19 +32,15 @@ You need:
 - [NVDA](https://www.nvaccess.org/), running
 - Skydive
 
-## Quick start
+### Options
 
-1. Choose **Extract All** on the ZIP and open the extracted folder.
-2. Start NVDA and run **Check setup.cmd**. It confirms the bridge can reach
-   NVDA, without speaking.
-3. Run **Practice without speech.cmd** and have Skydive send a test reply,
-   as described in **Start here.txt**. Expect **CHECKED 1**, then close the
-   window.
-4. Run **Start NVDA Skydive Bridge.cmd** and give Skydive the text in
-   [Skydive instructions.txt](packaging/Skydive%20instructions.txt).
+Run these from a terminal, or add them to a shortcut's target:
 
-The ZIP also includes a [quick start](packaging/Start%20here.txt) and an
-offline [user guide](packaging/User%20guide.html).
+| Command | What it does |
+| --- | --- |
+| `NVDA-Skydive-Bridge.exe` | Opens the bridge. Replies are spoken. |
+| `NVDA-Skydive-Bridge.exe practice` | Opens the bridge, but only checks replies (shows **CHECKED**) without speaking. Good for a first try with a blank document behind it. |
+| `NVDA-Skydive-Bridge.exe check` | Confirms the bridge can reach NVDA, then exits. Says nothing. |
 
 ## How a reply works
 
@@ -72,50 +78,51 @@ speech history are outside the bridge's control.
 
 ## Development
 
-You need standard 64-bit CPython 3.12 on Windows. No other packages are
-required.
+You need standard 64-bit CPython 3.12 on Windows. Running and testing need
+no other packages.
 
 ~~~powershell
+pythonw -B launch.py            # the bridge, speaking replies
+pythonw -B launch.py practice   # the bridge, checking replies silently
 python -B launch.py check       # confirm NVDA answers, without speaking
-pythonw -B launch.py practice   # bridge window that checks replies silently
-pythonw -B launch.py live       # bridge window that speaks replies
-
 python -B -m unittest -q        # offline tests
-python -B build_package.py      # build the release ZIP
 ~~~
 
 The tests use hidden windows only. They never take focus, send input or
-speak. The package test builds the ZIP, extracts it to a temporary folder
-and runs each launcher with the bundled runtime.
+speak.
 
-`build_package.py` writes **NVDA Skydive Bridge.zip** one folder above the
-project, or to a path you give it. It never overwrites an existing file. The
-ZIP contains:
+To build the executable, install PyInstaller into a virtual environment:
 
-- the two scripts
-- the files in `controller` and `packaging`
-- a trimmed private copy of the local Python 3.12 runtime
+~~~powershell
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements-build.txt
+.venv\Scripts\python -B build_exe.py        # dist\NVDA-Skydive-Bridge.exe
+.venv\Scripts\python -B -m unittest -q      # also builds and checks a console copy
+~~~
 
-The builder checks the controller DLL's SHA-256. If you change the
-controller, update that hash and `packaging/Notices.txt` together.
+`build_exe.py --console` builds a debug copy that prints to a console instead
+of showing message boxes. The builder checks the controller DLL's SHA-256. If
+you change the controller, update that hash and
+[THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) together.
 
 | Path | Purpose |
 | --- | --- |
 | `bridge.py` | Bridge window, reply parsing, focus checks and the NVDA call |
-| `launch.py` | Entry point for the live, practice and check launchers |
-| `build_package.py` | Builds the release ZIP |
-| `packaging/` | Documents that ship in the ZIP |
+| `launch.py` | Entry point and command-line options |
+| `build_exe.py` | Builds the single-file executable with PyInstaller |
 | `controller/` | NVDA Controller Client 2026.3.2, x64, unmodified |
-| `test_bridge.py`, `test_package.py` | Offline tests |
+| `SKYDIVE-INSTRUCTIONS.txt` | What to tell Skydive |
+| `test_bridge.py`, `test_launch.py` | Offline tests |
 
 ## License
 
 The bridge itself is released under the [MIT License](LICENSE).
 
-`controller/` holds the unmodified NVDA Controller Client from NV Access,
-licensed under the GNU LGPL 2.1 (see [controller/license.txt](controller/license.txt)).
-The release ZIP also bundles parts of CPython under the PSF License.
-[Notices.txt](packaging/Notices.txt) lists both.
+The executable also contains the NVDA Controller Client from NV Access
+(GNU LGPL 2.1), the Python runtime (PSF License) and the PyInstaller
+bootloader (GPL 2.0 with an exception for bundled programs). See
+[THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt). Copies of these licenses
+are stored inside the executable.
 
 This is an independent project. It is not affiliated with or endorsed by NV
 Access or OpenAI.
