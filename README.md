@@ -1,5 +1,9 @@
 # NVDA Skydive Bridge
 
+[![Accessibility: built for NVDA screen reader users](https://img.shields.io/badge/accessibility-built%20for%20NVDA%20users-5B2C8F)](https://www.nvaccess.org/)
+![Platform: Windows x64](https://img.shields.io/badge/platform-Windows%20x64-0078D6)
+[![License: MIT](https://img.shields.io/badge/license-MIT-2E7D32)](LICENSE)
+
 Hear Skydive's replies through NVDA, in your own voice and speech settings.
 
 Skydive sends each reply as a single text action into a small bridge window.

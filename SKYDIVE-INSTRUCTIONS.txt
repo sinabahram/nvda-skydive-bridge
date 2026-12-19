@@ -1,5 +1,5 @@
-Use NVDA Skydive Bridge for my short spoken replies. Use it only when I
-have agreed to give it focus and am not using the computer.
+Use NVDA Skydive Bridge to speak your short replies to me. Use it only
+when I have agreed to give it focus and am not using the computer.
 
 Find the window marked NVDA Skydive Bridge, with a Start chat control.
 Its title looks blank. If paused, click Start chat once. Wait for READY,

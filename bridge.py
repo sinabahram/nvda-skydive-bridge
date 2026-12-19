@@ -152,7 +152,7 @@ class Controller:
 
 class Bridge:
     """Single focus target with an explicitly armed, bounded input buffer."""
-    # Unchanged from earlier builds, so the launcher still detects an old copy.
+    # Kept from earlier versions, so the launcher also finds an older copy still open.
     class_name = "SkydiveDirectReply"
     hwnd = edit = start = face = timer = None
     active = dirty = requested = clearing = stopping = False

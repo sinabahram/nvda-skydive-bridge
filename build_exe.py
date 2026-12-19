@@ -1,9 +1,9 @@
-"""Build NVDA-Skydive-Bridge.exe, a single-file Windows x64 executable.
+r"""Build NVDA-Skydive-Bridge.exe, a single-file Windows x64 executable.
 
     python -m venv .venv
-    .venv\\Scripts\\python -m pip install -r requirements-build.txt
-    .venv\\Scripts\\python -B build_exe.py             # dist\\NVDA-Skydive-Bridge.exe
-    .venv\\Scripts\\python -B build_exe.py --console   # debug copy that prints to a console
+    .venv\Scripts\python -m pip install -r requirements-build.txt
+    .venv\Scripts\python -B build_exe.py             # dist\NVDA-Skydive-Bridge.exe
+    .venv\Scripts\python -B build_exe.py --console   # debug copy that prints to a console
 """
 import argparse
 import hashlib
@@ -52,7 +52,7 @@ def build(console=False, dist=ROOT / "dist"):
         raise RuntimeError("Build with 64-bit CPython 3.12 on Windows.")
     if hashlib.sha256(CLIENT.read_bytes()).hexdigest() != CLIENT_SHA256:
         raise RuntimeError("Review the controller DLL and notices before building with a different one.")
-    import PyInstaller.__main__  # noqa: PLC0415  Only needed when building.
+    import PyInstaller.__main__  # Only needed when building.
 
     name = NAME + ("-console" if console else "")
     numbers = tuple(int(part) for part in launch.VERSION.split(".")) + (0,)

@@ -60,7 +60,7 @@ class Startup(unittest.TestCase):
                      "PyInstaller is not installed. See requirements-build.txt.")
 class Executable(unittest.TestCase):
     def test_console_build_loads_the_bundled_controller(self):
-        import build_exe  # noqa: PLC0415  Needs PyInstaller.
+        import build_exe  # Needs PyInstaller.
 
         with tempfile.TemporaryDirectory() as temp:
             exe = build_exe.build(console=True, dist=Path(temp))
