@@ -1,0 +1,21 @@
+Use NVDA Skydive Bridge for my short spoken replies. Use it only when I
+have agreed to give it focus and am not using the computer.
+
+Find the window marked NVDA Skydive Bridge, with a Start chat control.
+Its title looks blank. If paused, click Start chat once. Wait for READY,
+FOCUSED, the intended mode (LIVE for speech or CHECK ONLY for practice),
+a reply number and a running countdown. Check again immediately before
+sending. There is no text box to click. The window itself takes the text.
+
+Use ONE text action. Send the displayed number, a vertical bar, your
+reply and another vertical bar. For example, if the number is 1, send
+1|Hello|
+Do not add quotes, a newline or an Enter press. Use a single line of at
+most 160 UTF-16 units. If the reply contains a vertical bar, use a pair
+of tildes instead, as in 2~A | B~. Keep the delimiter out of the reply.
+
+Check the delivery result, SENT or CHECKED for that number, and the new
+READY number before the next turn. Do not queue replies. Stop on a
+focus change, timeout, user input, unexpected status or unconfirmed
+delivery. Never retry automatically. The message may already have gone
+through. Never type in another window or send sensitive content.

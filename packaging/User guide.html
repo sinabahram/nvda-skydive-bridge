@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>NVDA Skydive Bridge · User guide</title>
+<style>
+:root{color-scheme:light dark;--paper:#fbfaf6;--ink:#19293a;--teal:#00645c;--light:#e3f2ec;--rule:#bfcac8;--warn:#823d06}
+@media(prefers-color-scheme:dark){:root{--paper:#101d26;--ink:#ecf4f5;--teal:#82e5ce;--light:#173a3d;--rule:#456469;--warn:#ffbe86}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.125rem/1.6 "Segoe UI",sans-serif}
+main,header,nav,footer{max-width:46rem;padding-inline:clamp(1rem,4vw,2rem);margin:auto}
+header{padding-top:3rem}h1,h2,h3{line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(2rem,6vw,3.3rem);letter-spacing:-.035em;margin:.35em 0}
+h2{font-size:1.7rem;margin:0 0 .8em}h3{font-size:1.22rem;margin:1.5em 0 .25em}
+.eyebrow{font-size:.88rem;text-transform:uppercase;letter-spacing:.12em;font-weight:bold;color:var(--teal)}
+header p{font-size:1.27rem;margin:.6rem 0 1.5rem}nav{display:flex;gap:.5rem 1.3rem;flex-wrap:wrap}
+a{color:var(--teal);text-underline-offset:.22em}a:focus-visible{outline:3px solid;outline-offset:4px}
+section,footer{border-top:1px solid var(--rule);margin-top:2rem;padding-top:1.65rem}footer{padding-bottom:3rem}
+ol,ul{padding-left:1.4rem}li{padding:.25em 0 .25em .35em}li::marker{color:var(--teal);font-weight:bold}
+.example,blockquote{margin:1.2em 0;padding:1em 1.3em;background:var(--light);border-left:4px solid var(--teal)}
+.example code{display:block;font-size:1.24em;line-height:1.9;overflow-wrap:anywhere}
+.warning{color:var(--warn);font-weight:600}kbd,code{font:1em Consolas,monospace;overflow-wrap:anywhere}
+kbd{border:1px solid var(--rule);padding:.05em .27em;border-radius:.25rem}dt{font-weight:700;margin-top:1em}
+dd{margin:.2em 0}p{margin:.7em 0}
+@media print{nav,footer a{display:none}body{font-size:11pt;color:black;background:white}h2,h3,dt{break-after:avoid}.example,li,dd{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header id="top">
+<div class="eyebrow">Windows x64 · Preview · User guide</div>
+<h1>NVDA Skydive Bridge</h1>
+<p>Hear Skydive’s replies through NVDA. Skydive sends each reply as one text action into the bridge window.</p>
+</header>
+<nav aria-label="Guide sections">
+<a href="#first">First run</a><a href="#chat">Conversation</a>
+<a href="#help">Troubleshooting</a><a href="#privacy">Privacy</a>
+</nav>
+<main>
+<section id="first">
+<h2>First run</h2>
+<p>You need a Windows x64 PC, NVDA running and access to Skydive. The ZIP includes a private Python runtime and the NVDA Controller Client. No setup program, administrator rights or Python installation is required.</p>
+<ol>
+<li>In File Explorer, choose <strong>Extract All</strong>. Open the extracted folder. Keep its contents together.</li>
+<li>Run <strong>Check setup.cmd</strong>. It checks the connection to NVDA without asking it to speak. Press a key to close the check.</li>
+<li>Use a disposable blank document for your first test. Open Skydive, then run <strong>Practice without speech.cmd</strong>.</li>
+<li>Give Skydive the short request below. Let it move focus to the bridge.</li>
+</ol>
+<blockquote>Click Start chat in NVDA Skydive Bridge. If the bridge is focused and Ready shows number one, send a single text action containing one, vertical bar, Hello, vertical bar. No Enter. Stop if anything changes.</blockquote>
+<p>Expect <strong>CHECKED 1</strong> and the next reply number. The bridge stays silent in practice. Confirm that the blank document has not changed. Close the practice window before starting live mode.</p>
+</section>
+<section id="chat">
+<h2>Have a conversation</h2>
+<p>Run <strong>Start NVDA Skydive Bridge.cmd</strong>. The window opens paused in <strong>LIVE</strong> mode. Give Skydive the instructions in <a href="Skydive instructions.txt">Skydive instructions.txt</a>.</p>
+<ol>
+<li>Let Skydive click <strong>Start chat</strong>. The bridge must stay in front. The window itself takes keyboard input. Its title looks empty and there is no visible caret.</li>
+<li>Wait for <strong>READY</strong>, <strong>FOCUSED</strong>, the correct mode and a ticking timer. Check the current reply number.</li>
+<li>Send one text action containing the number, a vertical bar, the reply and another vertical bar. The closing bar submits the reply. No Enter or second action is needed.</li>
+<li>Wait for delivery confirmation, <strong>SENT</strong> and the next number. SENT means NVDA accepted the request. Listen for the reply to confirm playback.</li>
+</ol>
+<div class="example"><strong>Two separate turns</strong>
+<code>1|Can you hear this?|</code><code>2|I found the file.|</code>
+Only the words inside the bars go to NVDA. Use the number shown, even after a pause.</div>
+<p>Use one line of up to 160 UTF-16 units. Some characters, including many emoji, count as two. To include a vertical bar, use tildes or carets as the two delimiters. For example, <code>3~A | B~</code>.</p>
+<p>Leaving the bridge window, pressing <kbd>Esc</kbd> in it or waiting 30 seconds discards an unfinished draft. Click Start chat to resume with a new number. To quit, close the window or press <kbd>Alt</kbd> + <kbd>F4</kbd> while the bridge is in front.</p>
+<p class="warning">Stop on any user input, changed focus, missing indicator or unconfirmed delivery. A late text action can land in another app. Never queue replies or retry blindly.</p>
+</section>
+<section id="help">
+<h2>Troubleshooting</h2>
+<dl>
+<dt>Nothing opened, or a file is missing</dt><dd>Use Extract All again into a new folder. Run Check setup. Keep the app and runtime folders in place. If your organization blocks running the package, ask its administrator for help.</dd>
+<dt>The bridge is already open</dt><dd>Find the window with Start chat and NVDA Skydive Bridge. Close it before switching between practice and live modes.</dd>
+<dt>Skydive does not respond to voice</dt><dd>Check Skydive’s own microphone and any pause or usage notice. The bridge handles replies only.</dd>
+<dt>No reply or unexpected speech</dt><dd>Verify LIVE and the current number. An unfinished message never submits on a timer. An NVDA error or an unconfirmed command may still have produced speech. Stop and check before doing anything else. Screen reader feedback can vary with your setup.</dd>
+</dl>
+</section>
+<section id="privacy">
+<h2>Privacy and limits</h2>
+<p>The bridge sends completed live replies to local NVDA. It has no network client, message log, background keyboard hook or automatic startup. It does not change NVDA settings. The bridge uses a hidden Windows edit buffer that clears after a reply or cancellation.</p>
+<p>Skydive may paste via the clipboard. Windows history, screen sharing, Skydive and NVDA speech history operate independently. Avoid private information and sensitive fields. The bridge cannot recover a click or text action delivered to the wrong app.</p>
+<p>To remove the bridge, close its window and delete the extracted folder. Keep any copies you want to retain.</p>
+</section>
+</main>
+<footer>Independent preview. NVDA and Skydive are separate products. <a href="Notices.txt">Third-party notices</a> · <a href="#top">Back to top</a></footer>
+</body>
+</html>

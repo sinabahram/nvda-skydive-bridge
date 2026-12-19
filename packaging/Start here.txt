@@ -1,0 +1,44 @@
+NVDA Skydive Bridge
+Windows x64  |  Preview
+
+Hear Skydive's replies through your running copy of NVDA.
+This is an independent helper. It does not handle your microphone.
+
+First time
+
+1. Use Extract All on the ZIP. Open the extracted folder. Keep the
+   app and runtime folders together. No Python setup is needed.
+2. Start NVDA, then open Check setup.cmd. It checks the connection
+   without speaking a test message. Press a key to close the check.
+3. Open Skydive. Use a disposable blank document for your first try.
+   Leave passwords, chats, terminals and unsaved work out of the test.
+4. Open Practice without speech.cmd. Give Skydive the instruction
+   below by voice. The bridge will not speak in practice.
+
+   "Click Start chat in NVDA Skydive Bridge. Only if the bridge is in
+   front, focused and says Ready with number one, send one text action
+   containing digit one, vertical bar, Hello, vertical bar. No Enter.
+   Stop if anything changes or delivery isn't confirmed."
+
+   The exact text is 1|Hello|. Expect CHECKED 1, then reply number 2.
+   Verify the blank document is unchanged. Close the practice window
+   before going live.
+
+Everyday use
+
+Open Start NVDA Skydive Bridge.cmd. The bridge opens in LIVE mode with
+input off. Have Skydive click Start chat and check the current number.
+For the first reply, repeat the practice instruction. You should hear
+Hello once. For conversation, use Skydive instructions.txt.
+
+The bridge needs keyboard focus. If you switch away or wait 30 seconds,
+it pauses. A late text action can land in the wrong app. Stop on any
+doubt. Do not send sensitive information. Skydive may use the clipboard.
+
+To pause, press Escape while the bridge has focus. To quit, close the
+bridge window with its Close button or Alt+F4 while it is in front. Its
+title looks blank. Ask Skydive to identify it by the Start chat control
+and the words NVDA Skydive Bridge. The bridge does not start with Windows.
+
+Open User guide.html for troubleshooting and privacy details.
+Windows may hide filename extensions such as .cmd and .txt.

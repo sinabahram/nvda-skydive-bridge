@@ -1,0 +1,35 @@
+NVDA Skydive Bridge
+Independent Windows x64 preview
+
+This helper is independent of NV Access and OpenAI. NVDA and Skydive
+are separate products and are not included.
+
+NVDA Skydive Bridge
+Copyright (c) 2026 Sina Bahram
+MIT License. See app\LICENSE.txt.
+
+The bridge source is in the app folder and at
+https://github.com/sinabahram/nvda-skydive-bridge
+The notices below cover its third-party components.
+
+NVDA Controller Client, x64, version 2026.3.2
+Copyright NV Access Limited and contributors
+GNU Lesser General Public License, version 2.1
+
+The bridge dynamically loads the separate, unmodified controller DLL.
+The original license and documentation are in app\controller\license.txt
+and app\controller\readme.md. The DLL can be replaced with a compatible
+x64 build. Its upstream project is NVDA, release 2026.3.2.
+https://github.com/nvaccess/nvda
+https://download.nvaccess.org/releases/stable/
+
+CPython {PYTHON_VERSION} for Windows x64
+Copyright Python Software Foundation and contributors
+
+The runtime folder contains a private subset of the Windows distribution.
+It includes the interpreters, runtime libraries, ctypes, libffi and the
+standard library modules used by the bridge. The interpreter binaries
+are unmodified. The module search path is isolated for this package.
+See runtime\LICENSE.txt for the Python license, bundled notices and
+Microsoft Distributable Code terms. This package is for Windows only.
+https://www.python.org/
